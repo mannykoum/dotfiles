@@ -129,7 +129,7 @@ export GREP_OPTIONS='--color=auto'
 #export STK_CONFIG_DIR=${STK_INSTALL_DIR}/config
 
 # set variable for Impulse simulation
-export IMPULSE_ROOT_DIR=/home/mannykoum/Manos_repos/OrbitSimulator
+export IMPULSE_ROOT_DIR=$HOME/Manos_repos/OrbitSimulator
 
 # add an rc for the python interpreter
 export PYTHONSTARTUP=~/.pythonrc
@@ -234,7 +234,7 @@ export I3_CONFIG=$(readlink -f $I3_CONFIG)
 if command -v alacritty &> /dev/null; then
     export ALACRITTY_CONFIG="$CONF/alacritty/alacritty.yml"
     export ALACRITTY_CONFIG=$(readlink -f $ALACRITTY_CONFIG)
-    source /home/mannykoum/programs/alacritty/extra/completions/alacritty.bash
+    source $HOME/programs/alacritty/extra/completions/alacritty.bash
 fi
 
 # default editor
@@ -359,3 +359,7 @@ if [ -z "${ZSH_VERSION:-}" ] && [ -x /usr/bin/zsh ]; then
   exec /usr/bin/zsh -l
 fi
 export PATH=~/.npm-global/bin:$PATH
+
+
+# Added by Antigravity CLI installer
+export PATH="$HOME/.local/bin:$PATH"
