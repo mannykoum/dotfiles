@@ -12,7 +12,7 @@ show_help() {
     echo "  -u        Uninstall the specified dotfiles package(s)."
     echo
     echo "Arguments:"
-    echo "  package   The name of the dotfiles package to install or uninstall. Can be 'zsh', 'bash', 'git', 'nvim', 'tmux', 'starship', 'foot', 'hypr', 'pi', or 'all'."
+    echo "  package   The name of the dotfiles package to install or uninstall. Can be 'zsh', 'bash', 'git', 'nvim', 'tmux', 'starship', 'foot', 'hypr', 'pi', 'systemd', or 'all'."
     echo
     echo "Example:"
     echo "  $0 -v -u all     Uninstall all dotfiles packages with verbose output."
@@ -105,6 +105,7 @@ for package in "$@"; do
         manage_package "himalaya" "$HOME/.config/himalaya"
         manage_package "aerc" "$HOME/.config/aerc"
         manage_package "pi" "$HOME"
+        manage_package "systemd" "$HOME/.config/systemd/user"
         break
     else
         case $package in
@@ -113,6 +114,9 @@ for package in "$@"; do
                 ;;
             nvim | tmux | himalaya | foot | aerc )
                 manage_package "$package" "$HOME/.config/$package"
+                ;;
+            systemd )
+                manage_package "$package" "$HOME/.config/systemd/user"
                 ;;
             starship )
                 manage_package "$package" "$HOME/.config"
